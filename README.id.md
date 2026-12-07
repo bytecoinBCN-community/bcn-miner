@@ -1,8 +1,8 @@
 # BCN Miner untuk Windows
 
-[English](README.md) · [Українська](README.uk.md) · [Español](README.es.md) · [Português](README.pt.md) · [Türkçe](README.tr.md) · **Bahasa Indonesia** · [Tiếng Việt](README.vi.md) · [中文](README.zh.md)
+[English](README.md) · [Українська](README.uk.md) · [Español](README.es.md) · [Português](README.pt.md) · [Türkçe](README.tr.md) · **Bahasa Indonesia** · [Tiếng Việt](README.vi.md) · [中文](README.zh.md) · [한국어](README.ko.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [فارسی](README.fa.md) · [Български](README.bg.md) · [Magyar](README.hu.md) · [ไทย](README.th.md) · [اردو](README.ur.md) · [Italiano](README.it.md)
 
-Penambang desktop untuk Bytecoin (BCN) yang menambang dengan CPU serta kartu grafis NVIDIA, AMD, dan Intel Arc. Tersedia tema gelap dan terang, dengan antarmuka dalam delapan bahasa.
+Penambang desktop untuk Bytecoin (BCN) yang menambang dengan CPU serta kartu grafis NVIDIA, AMD, dan Intel Arc. Tersedia tema gelap dan terang, dengan antarmuka dalam dua puluh bahasa.
 
 Ini adalah proyek independen komunitas Bytecoin, tidak berafiliasi dengan para pendiri Bytecoin maupun bcndev.
 
@@ -69,7 +69,7 @@ Penggeser thread CPU menetapkan batas atas. CryptoNight memerlukan 2 MB L3 per t
 
 ## Bahasa
 
-Українська, English, Español, Português, Türkçe, Bahasa Indonesia, Tiếng Việt, 中文 — Pengaturan → Tampilan → Bahasa. Antarmuka langsung berganti; penambangan, log, dan grafik tetap berjalan. "Ikuti sistem" memakai bahasa antarmuka Windows dan beralih ke bahasa Inggris jika bahasa itu tidak tersedia.
+Українська, English, Español, Português, Türkçe, Bahasa Indonesia, Tiếng Việt, 中文, 한국어, 日本語, Deutsch, Français, العربية, हिन्दी, فارسی, Български, Magyar, ไทย, اردو, Italiano — Pengaturan → Tampilan → Bahasa. Antarmuka langsung berganti; penambangan, log, dan grafik tetap berjalan. "Ikuti sistem" memakai bahasa antarmuka Windows dan beralih ke bahasa Inggris jika bahasa itu tidak tersedia.
 
 Terjemahan ada di `src/lang/<kode>.txt` sebagai baris `kunci = teks` (`{0}` adalah penanda, `\n` pindah baris) dan disematkan saat build. Kunci yang hilang diambil dari bahasa Inggris. Untuk memperbaiki terjemahan tanpa build ulang, letakkan `<kode>.txt` di folder `lang` di samping `BCNMiner.exe`; barisnya menggantikan yang bawaan. Hanya bahasa Ukraina dan Inggris yang ditulis manual; bahasa lain adalah terjemahan mesin, dan koreksi dari penutur asli sangat diharapkan.
 

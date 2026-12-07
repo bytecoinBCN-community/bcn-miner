@@ -270,3 +270,14 @@ m.load_off = {0} mati
 m.load_change = Ubah
 d.inflight = {0} hash sekaligus
 log.load_changed = beban GPU diubah
+
+# missing GPU
+b.gpu_missing = Windows tidak lagi melihat kartu grafis {0}, jadi penambang berjalan tanpanya. Ini bukan kesalahan penambang: buka Device Manager → Action → "Scan for hardware changes" atau mulai ulang komputer. Begitu kartu kembali, penambang langsung memakainya sendiri.
+b.gpu_recheck = Periksa lagi
+d.missing_tag = tidak ada di Windows
+d.missing = Windows saat ini tidak melihat kartu ini (driver melepasnya setelah gangguan, atau kartu terputus). Device Manager → Action → "Scan for hardware changes", atau mulai ulang, biasanya mengembalikannya. Penambang memeriksa tiap 30 dtk dan menyalakannya sendiri.
+d.forget = Lupakan kartu ini
+log.gpu_missing = Windows tidak melihat kartu grafis {0}, menambang tanpanya
+log.gpu_back = kartu grafis tersedia lagi: {0}
+log.gpu_back_restart = kartu grafis kembali
+log.gpu_still_missing = Windows masih tidak melihat: {0}

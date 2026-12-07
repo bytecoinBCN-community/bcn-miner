@@ -270,3 +270,14 @@ m.load_off = {0} desactivada
 m.load_change = Cambiar
 d.inflight = {0} hashes a la vez
 log.load_changed = carga de la GPU cambiada
+
+# missing GPU
+b.gpu_missing = Windows ya no ve la tarjeta gráfica {0}, así que el minero funciona sin ella. No es un fallo del minero: abra el Administrador de dispositivos → Acción → «Buscar cambios de hardware» o reinicie el equipo. En cuanto la tarjeta vuelva, el minero la usará solo.
+b.gpu_recheck = Comprobar de nuevo
+d.missing_tag = no está en Windows
+d.missing = Windows no ve esta tarjeta ahora (el controlador la perdió tras un fallo o se desconectó). Administrador de dispositivos → Acción → «Buscar cambios de hardware», o reiniciar, suele recuperarla. El minero comprueba cada 30 s y la activará solo.
+d.forget = Olvidar esta tarjeta
+log.gpu_missing = Windows no ve la tarjeta gráfica {0}, se mina sin ella
+log.gpu_back = tarjeta gráfica disponible de nuevo: {0}
+log.gpu_back_restart = volvió la tarjeta gráfica
+log.gpu_still_missing = Windows sigue sin ver: {0}

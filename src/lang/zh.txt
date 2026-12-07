@@ -270,3 +270,14 @@ m.load_off = {0} 已关闭
 m.load_change = 修改
 d.inflight = 同时 {0} 个哈希
 log.load_changed = 已修改显卡负载
+
+# missing GPU
+b.gpu_missing = Windows 已检测不到显卡 {0}，矿工程序暂时不使用它。这不是矿工程序的故障：请打开设备管理器 → 操作 → “扫描检测硬件改动”，或重启电脑。显卡一恢复，矿工程序会自动重新使用它。
+b.gpu_recheck = 重新检测
+d.missing_tag = Windows 中不存在
+d.missing = Windows 目前检测不到这块显卡（驱动在故障后丢失了它，或显卡已断开）。设备管理器 → 操作 → “扫描检测硬件改动”，或重启电脑，通常可以恢复。矿工程序每 30 秒检测一次，并会自动启用它。
+d.forget = 忘记这块显卡
+log.gpu_missing = Windows 检测不到显卡 {0}，不使用它继续挖矿
+log.gpu_back = 显卡已重新可用：{0}
+log.gpu_back_restart = 显卡已恢复
+log.gpu_still_missing = Windows 仍检测不到：{0}

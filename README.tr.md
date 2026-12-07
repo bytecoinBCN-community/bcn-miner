@@ -1,8 +1,8 @@
 # Windows için BCN Miner
 
-[English](README.md) · [Українська](README.uk.md) · [Español](README.es.md) · [Português](README.pt.md) · **Türkçe** · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [中文](README.zh.md)
+[English](README.md) · [Українська](README.uk.md) · [Español](README.es.md) · [Português](README.pt.md) · **Türkçe** · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [中文](README.zh.md) · [한국어](README.ko.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [فارسی](README.fa.md) · [Български](README.bg.md) · [Magyar](README.hu.md) · [ไทย](README.th.md) · [اردو](README.ur.md) · [Italiano](README.it.md)
 
-Bytecoin (BCN) için CPU'da ve NVIDIA, AMD ve Intel Arc ekran kartlarında kazı yapan bir masaüstü madencisi. Koyu ve açık teması, sekiz dilde arayüzü vardır.
+Bytecoin (BCN) için CPU'da ve NVIDIA, AMD ve Intel Arc ekran kartlarında kazı yapan bir masaüstü madencisi. Koyu ve açık teması, yirmi dilde arayüzü vardır.
 
 Bytecoin topluluğunun bağımsız bir projesidir; Bytecoin'in kurucularıyla veya bcndev ile bağlantısı yoktur.
 
@@ -69,7 +69,7 @@ CPU iş parçacığı kaydırıcısı üst sınırı belirler. CryptoNight iş p
 
 ## Diller
 
-Українська, English, Español, Português, Türkçe, Bahasa Indonesia, Tiếng Việt, 中文 — Ayarlar → Görünüm → Dil. Arayüz anında değişir; madencilik, günlük ve grafik çalışmaya devam eder. “Sistem”, Windows arayüz dilini izler; o dil yoksa İngilizce kullanılır.
+Українська, English, Español, Português, Türkçe, Bahasa Indonesia, Tiếng Việt, 中文, 한국어, 日本語, Deutsch, Français, العربية, हिन्दी, فارسی, Български, Magyar, ไทย, اردو, Italiano — Ayarlar → Görünüm → Dil. Arayüz anında değişir; madencilik, günlük ve grafik çalışmaya devam eder. “Sistem”, Windows arayüz dilini izler; o dil yoksa İngilizce kullanılır.
 
 Çeviriler `src/lang/<kod>.txt` dosyalarında `anahtar = metin` satırları olarak durur (`{0}` bir yer tutucudur, `\n` satır sonudur) ve derleme sırasında programa gömülür. Eksik anahtarlar İngilizceden alınır. Bir çeviriyi yeniden derlemeden düzeltmek için `<kod>.txt` dosyasını `BCNMiner.exe` yanındaki `lang` klasörüne koyun; satırları yerleşik olanların yerine geçer. Yalnızca Ukraynaca ve İngilizce elle yazıldı; diğer diller makine çevirisidir, ana dili konuşanların düzeltmeleri memnuniyetle karşılanır.
 

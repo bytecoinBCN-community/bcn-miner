@@ -270,3 +270,14 @@ m.load_off = {0} desligada
 m.load_change = Alterar
 d.inflight = {0} hashes de cada vez
 log.load_changed = carga da GPU alterada
+
+# missing GPU
+b.gpu_missing = O Windows não vê mais a placa de vídeo {0}, então o minerador funciona sem ela. Não é falha do minerador: abra o Gerenciador de Dispositivos → Ação → "Verificar se há alterações de hardware" ou reinicie o computador. Assim que a placa voltar, o minerador a usará sozinho.
+b.gpu_recheck = Verificar novamente
+d.missing_tag = ausente no Windows
+d.missing = O Windows não vê esta placa agora (o driver a perdeu após uma falha ou ela foi desconectada). Gerenciador de Dispositivos → Ação → "Verificar se há alterações de hardware", ou reiniciar, geralmente a traz de volta. O minerador verifica a cada 30 s e a ativa sozinho.
+d.forget = Esquecer esta placa
+log.gpu_missing = o Windows não vê a placa de vídeo {0}, minerando sem ela
+log.gpu_back = placa de vídeo disponível novamente: {0}
+log.gpu_back_restart = a placa de vídeo voltou
+log.gpu_still_missing = o Windows ainda não vê: {0}

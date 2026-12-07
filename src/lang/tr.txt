@@ -270,3 +270,14 @@ m.load_off = {0} kapalı
 m.load_change = Değiştir
 d.inflight = aynı anda {0} hash
 log.load_changed = GPU yükü değiştirildi
+
+# missing GPU
+b.gpu_missing = Windows artık {0} ekran kartını görmüyor, bu yüzden madenci onsuz çalışıyor. Bu bir madenci hatası değil: Aygıt Yöneticisi → Eylem → "Donanım değişikliklerini tara" yapın veya bilgisayarı yeniden başlatın. Kart geri gelir gelmez madenci onu kendisi kullanır.
+b.gpu_recheck = Yeniden denetle
+d.missing_tag = Windows'ta yok
+d.missing = Windows şu anda bu kartı görmüyor (sürücü bir hatadan sonra kartı bıraktı ya da bağlantısı kesildi). Aygıt Yöneticisi → Eylem → "Donanım değişikliklerini tara" veya yeniden başlatma genellikle geri getirir. Madenci 30 sn'de bir denetler ve kartı kendisi açar.
+d.forget = Bu kartı unut
+log.gpu_missing = Windows {0} ekran kartını görmüyor, onsuz kazılıyor
+log.gpu_back = ekran kartı yeniden kullanılabilir: {0}
+log.gpu_back_restart = ekran kartı geri geldi
+log.gpu_still_missing = Windows hâlâ görmüyor: {0}

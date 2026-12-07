@@ -270,3 +270,14 @@ m.load_off = {0} off
 m.load_change = Change
 d.inflight = {0} hashes at once
 log.load_changed = GPU load changed
+
+# missing GPU
+b.gpu_missing = Windows no longer sees the graphics card {0}, so the miner runs without it. This is not a miner fault: open Device Manager → Action → "Scan for hardware changes" or restart the computer. As soon as the card is back, the miner picks it up by itself.
+b.gpu_recheck = Check again
+d.missing_tag = not in Windows
+d.missing = Windows does not see this card right now (the driver dropped it after a fault, or it was disconnected). Device Manager → Action → "Scan for hardware changes", or a restart, usually brings it back. The miner checks every 30 s and turns it on by itself.
+d.forget = Forget this card
+log.gpu_missing = Windows does not see the graphics card {0}, mining without it
+log.gpu_back = graphics card available again: {0}
+log.gpu_back_restart = graphics card is back
+log.gpu_still_missing = Windows still does not see: {0}

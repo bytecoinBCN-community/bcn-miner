@@ -1,8 +1,8 @@
 # BCN Miner（Windows 版）
 
-[English](README.md) · [Українська](README.uk.md) · [Español](README.es.md) · [Português](README.pt.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · **中文**
+[English](README.md) · [Українська](README.uk.md) · [Español](README.es.md) · [Português](README.pt.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · **中文** · [한국어](README.ko.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [فارسی](README.fa.md) · [Български](README.bg.md) · [Magyar](README.hu.md) · [ไทย](README.th.md) · [اردو](README.ur.md) · [Italiano](README.it.md)
 
-Bytecoin（BCN）桌面挖矿程序，可使用 CPU 以及 NVIDIA、AMD 和 Intel Arc 显卡挖矿。提供深色和浅色主题，界面支持八种语言。
+Bytecoin（BCN）桌面挖矿程序，可使用 CPU 以及 NVIDIA、AMD 和 Intel Arc 显卡挖矿。提供深色和浅色主题，界面支持二十种语言。
 
 这是 Bytecoin 社区的独立项目，与 Bytecoin 创始人或 bcndev 无关。
 
@@ -69,7 +69,7 @@ CPU 线程滑块设置的是上限。CryptoNight 每个线程需要 2 MB 三级�
 
 ## 语言
 
-Українська、English、Español、Português、Türkçe、Bahasa Indonesia、Tiếng Việt、中文——“设置 → 外观 → 语言”。界面会立即切换，挖矿、日志和图表都不会中断。“跟随系统”使用 Windows 的界面语言，若不在支持范围内则使用英语。
+Українська、English、Español、Português、Türkçe、Bahasa Indonesia、Tiếng Việt、中文、한국어、日本語、Deutsch、Français、العربية、हिन्दी、فارسی、Български、Magyar、ไทย、اردو、Italiano——“设置 → 外观 → 语言”。界面会立即切换，挖矿、日志和图表都不会中断。“跟随系统”使用 Windows 的界面语言，若不在支持范围内则使用英语。
 
 翻译文件位于 `src/lang/<代码>.txt`，每行格式为 `键 = 文本`（`{0}` 是占位符，`\n` 是换行），构建时会嵌入程序。缺少的键使用英语。若想不重新构建就修正翻译，可把 `<代码>.txt` 放到 `BCNMiner.exe` 旁的 `lang` 文件夹中，其中的行会覆盖内置内容。只有乌克兰语和英语是人工撰写的，其余语言为机器翻译，欢迎母语使用者帮助校对。
 

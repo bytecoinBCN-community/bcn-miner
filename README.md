@@ -1,8 +1,8 @@
 # BCN Miner for Windows
 
-**English** · [Українська](README.uk.md) · [Español](README.es.md) · [Português](README.pt.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [中文](README.zh.md)
+**English** · [Українська](README.uk.md) · [Español](README.es.md) · [Português](README.pt.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [中文](README.zh.md) · [한국어](README.ko.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [فارسی](README.fa.md) · [Български](README.bg.md) · [Magyar](README.hu.md) · [ไทย](README.th.md) · [اردو](README.ur.md) · [Italiano](README.it.md)
 
-A desktop miner for Bytecoin (BCN) that mines on the CPU and on NVIDIA, AMD and Intel Arc graphics cards. It has dark and light themes and an interface in eight languages.
+A desktop miner for Bytecoin (BCN) that mines on the CPU and on NVIDIA, AMD and Intel Arc graphics cards. It has dark and light themes and an interface in twenty languages.
 
 This is an independent Bytecoin community project, not affiliated with the Bytecoin founders or bcndev.
 
@@ -69,7 +69,7 @@ The CPU threads slider sets an upper limit. CryptoNight needs 2 MB of L3 per thr
 
 ## Languages
 
-Українська, English, Español, Português, Türkçe, Bahasa Indonesia, Tiếng Việt, 中文 — Settings → Appearance → Language. The interface switches at once; mining, the log and the chart keep running. "System" follows the Windows UI language and falls back to English.
+Українська, English, Español, Português, Türkçe, Bahasa Indonesia, Tiếng Việt, 中文, 한국어, 日本語, Deutsch, Français, العربية, हिन्दी, فارسی, Български, Magyar, ไทย, اردو, Italiano — Settings → Appearance → Language. The interface switches at once; mining, the log and the chart keep running. "System" follows the Windows UI language and falls back to English. Arabic, Persian and Urdu are laid out right to left.
 
 Translations live in `src/lang/<code>.txt` as `key = text` lines (`{0}` is a placeholder, `\n` a line break) and are embedded at build time. Missing keys fall back to English. To fix a translation without rebuilding, put `<code>.txt` into a `lang` folder next to `BCNMiner.exe`; its lines override the built-in ones. Only Ukrainian and English were written by hand; the others are machine translations, and reviews by native speakers are welcome.
 

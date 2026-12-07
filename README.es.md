@@ -1,8 +1,8 @@
 # BCN Miner para Windows
 
-[English](README.md) · [Українська](README.uk.md) · **Español** · [Português](README.pt.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [中文](README.zh.md)
+[English](README.md) · [Українська](README.uk.md) · **Español** · [Português](README.pt.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · [Tiếng Việt](README.vi.md) · [中文](README.zh.md) · [한국어](README.ko.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [فارسی](README.fa.md) · [Български](README.bg.md) · [Magyar](README.hu.md) · [ไทย](README.th.md) · [اردو](README.ur.md) · [Italiano](README.it.md)
 
-Minero de escritorio para Bytecoin (BCN) que mina con la CPU y con tarjetas gráficas NVIDIA, AMD e Intel Arc. Tiene tema oscuro y claro, e interfaz en ocho idiomas.
+Minero de escritorio para Bytecoin (BCN) que mina con la CPU y con tarjetas gráficas NVIDIA, AMD e Intel Arc. Tiene tema oscuro y claro, e interfaz en veinte idiomas.
 
 Es un proyecto independiente de la comunidad Bytecoin, sin relación con los fundadores de Bytecoin ni con bcndev.
 
@@ -69,7 +69,7 @@ El control de hilos de CPU fija un límite superior. CryptoNight necesita 2 MB d
 
 ## Idiomas
 
-Українська, English, Español, Português, Türkçe, Bahasa Indonesia, Tiếng Việt, 中文 — Ajustes → Apariencia → Idioma. La interfaz cambia al momento; la minería, el registro y el gráfico siguen funcionando. «Del sistema» sigue el idioma de Windows y, si no está disponible, usa el inglés.
+Українська, English, Español, Português, Türkçe, Bahasa Indonesia, Tiếng Việt, 中文, 한국어, 日本語, Deutsch, Français, العربية, हिन्दी, فارسی, Български, Magyar, ไทย, اردو, Italiano — Ajustes → Apariencia → Idioma. La interfaz cambia al momento; la minería, el registro y el gráfico siguen funcionando. «Del sistema» sigue el idioma de Windows y, si no está disponible, usa el inglés.
 
 Las traducciones están en `src/lang/<código>.txt` como líneas `clave = texto` (`{0}` es un marcador, `\n` un salto de línea) y se incrustan al compilar. Las claves que falten se toman del inglés. Para corregir una traducción sin recompilar, pon `<código>.txt` en una carpeta `lang` junto a `BCNMiner.exe`; sus líneas sustituyen a las integradas. Solo el ucraniano y el inglés se escribieron a mano; los demás idiomas son traducciones automáticas, y las revisiones de hablantes nativos son bienvenidas.
 

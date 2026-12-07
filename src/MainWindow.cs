@@ -146,6 +146,8 @@ namespace BcnMiner
             Log("gui", L.F("log.hello", App.Version, Engine.Installed ? "XMRig " + (Engine.Version() ?? "?") : L.T("log.engine_none")));
             foreach (var g in gpus)
                 Log("gui", L.F("log.adapter", g.Name + " · " + g.Vendor + " · " + g.Arch + " · " + Gpu.Size(g.Vram) + " · " + g.Backend));
+            foreach (var n in MissingGpus(true))
+                Log("gui", L.F("log.gpu_missing", n));
             UpdateBanner();
             Refresh();
 
@@ -158,7 +160,9 @@ namespace BcnMiner
 
         void SetLangAttr()
         {
-            try { Language = System.Windows.Markup.XmlLanguage.GetLanguage(L.Code == "zh" ? "zh-CN" : L.Code); } catch { }
+            try { Language = System.Windows.Markup.XmlLanguage.GetLanguage(L.Culture); } catch { }
+            FontFamily = new FontFamily(L.FontList);
+            FlowDirection = L.Rtl ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
         }
 
         void SyncMaximized()
@@ -281,6 +285,9 @@ namespace BcnMiner
             navState = U.T(L.T("st.stopped"), 13, "Muted", true);
             status.Children.Add(U.H(8, navDot, navState));
             navAlgo = U.T("CryptoNight · cn/0", 12, "Muted"); navAlgo.FontFamily = U.Mono; navAlgo.Margin = new Thickness(0, 6, 0, 0);
+            // "CryptoNight · cn/0 · 2 GPU" is Latin technical text: keep its order in right-to-left languages too
+            navAlgo.FlowDirection = FlowDirection.LeftToRight;
+            if (L.Rtl) navAlgo.HorizontalAlignment = HorizontalAlignment.Right;
             navHeight = U.T(L.T("nav.block_none"), 12, "Muted"); navHeight.FontFamily = U.Mono; navHeight.Margin = new Thickness(0, 6, 0, 0);
             status.Children.Add(navAlgo);
             status.Children.Add(navHeight);
@@ -338,7 +345,7 @@ namespace BcnMiner
             stats.Children.Add(Stat(L.T("m.temp"), out tempVal, out tempUnit, out tempSub));
             sp.Children.Add(stats);
 
-            chart = new HashChart { Height = 190, Margin = new Thickness(0, 10, 0, 0) };
+            chart = new HashChart { Height = 190, Margin = new Thickness(0, 10, 0, 0), FlowDirection = FlowDirection.LeftToRight }; // time runs left to right in every language
             chartUnit = U.T("kH/s", 12, "Muted");
             var chartCard = U.Card(U.V(0, U.Columns("1*", U.H2(L.T("m.chart")), "auto", chartUnit), chart));
 
@@ -479,7 +486,7 @@ namespace BcnMiner
                 var p = kd.Split(new[] { '|' }, 2);
                 string key = p[0], name = p.Length > 1 ? p[1] : key;
                 bool cuda = key.StartsWith("cuda");
-                if ((cuda && !S.CudaEnabled) || (!cuda && !S.OpenClEnabled) || S.DisabledDevices.Contains(key))
+                if ((cuda && !S.CudaEnabled) || (!cuda && !S.OpenClEnabled) || S.DisabledDevices.Contains(key) || IsMissing(name))
                 {
                     parts.Add(L.F("m.load_off", name));
                     continue;
@@ -863,6 +870,23 @@ namespace BcnMiner
                 if (g != null) shown.Add(g.Name);
                 string type = key.StartsWith("cuda") ? "CUDA" : "OpenCL";
                 var tags = new List<string> { type + " #" + devIdx };
+                if (IsMissing(name))
+                {
+                    tags.Add(L.T("d.missing_tag"));
+                    string forgetKd = kd;
+                    var forget = U.Btn(L.T("d.forget"), "Small", (a, b) =>
+                    {
+                        S.KnownDevices.Remove(forgetKd);
+                        S.Save();
+                        RebuildDevices();
+                        UpdateLoadSummary();
+                        UpdateBanner();
+                    });
+                    forget.HorizontalAlignment = HorizontalAlignment.Left;
+                    forget.Margin = new Thickness(0, 8, 0, 0);
+                    AddDeviceCard(key, name, tags.ToArray(), L.T("d.missing"), null, null, null, forget);
+                    continue;
+                }
                 if (g != null) { tags.Add(g.Arch); if (g.Vram > 0) tags.Add(Gpu.Size(g.Vram)); }
                 AddDeviceCard(key, name, tags.ToArray(), g != null ? g.Note : null, key, g != null ? g.Driver : null, g);
             }
@@ -887,7 +911,7 @@ namespace BcnMiner
             if (last != null) UpdateDeviceStats(last);
         }
 
-        void AddDeviceCard(string key, string name, string[] tags, string note, string toggleKey, string driver = null, GpuInfo gpu = null)
+        void AddDeviceCard(string key, string name, string[] tags, string note, string toggleKey, string driver = null, GpuInfo gpu = null, UIElement extra = null)
         {
             var left = new StackPanel();
             left.Children.Add(U.T(name, 14, "Text", true));
@@ -908,6 +932,7 @@ namespace BcnMiner
             left.Children.Add(stat);
             devStats[key] = stat;
             if (toggleKey != null) left.Children.Add(LoadBlock(toggleKey, gpu));
+            if (extra != null) left.Children.Add(extra);
 
             UIElement right = null;
             if (toggleKey != null)
@@ -1102,7 +1127,12 @@ namespace BcnMiner
 
             var about = new StackPanel();
             about.Children.Add(U.H2(L.T("s.about")));
-            var at = U.T(L.F("s.about_text", App.Version, MinerSettings.Dir) + "\n" + (MinerSettings.Portable ? L.T("s.portable_on") : L.T("s.portable_off")), 12, "Muted");
+            // The settings path is Latin text: its own LTR run keeps the folder order readable in right-to-left languages.
+            var aboutParts = L.F("s.about_text", App.Version, "\u0001").Split('\u0001');
+            var at = U.T("", 12, "Muted");
+            at.Inlines.Add(new System.Windows.Documents.Run(aboutParts[0]));
+            at.Inlines.Add(new System.Windows.Documents.Run(MinerSettings.Dir) { FlowDirection = FlowDirection.LeftToRight });
+            at.Inlines.Add(new System.Windows.Documents.Run((aboutParts.Length > 1 ? aboutParts[1] : "") + "\n" + (MinerSettings.Portable ? L.T("s.portable_on") : L.T("s.portable_off"))));
             at.Margin = new Thickness(0, 8, 0, 0);
             about.Children.Add(at);
             var ab = new WrapPanel { Margin = new Thickness(0, 6, 0, 0) };
@@ -1292,6 +1322,12 @@ namespace BcnMiner
                     var snap = engine.Poll();
                     Dispatcher.BeginInvoke(new Action(() => { polling = false; OnSnapshot(snap); }));
                 });
+            }
+            // while a known GPU is missing, look for it again every 30 s and pick it up by itself
+            if (++gpuCheckTicks >= 15)
+            {
+                gpuCheckTicks = 0;
+                if (MissingGpus(true).Count > 0) RecheckGpus(false);
             }
             UpdateNavStatus();
         }
@@ -1498,7 +1534,71 @@ namespace BcnMiner
         {
             if (!Engine.Installed) { ShowBanner(L.T("b.no_engine"), L.T("b.download"), () => { Go(2); StartDownload(); }); return; }
             if (pendingRestart && state != St.Stopped) { ShowBanner(L.T("b.changed"), L.T("b.restart"), () => RestartEngine(L.T("log.new_settings"))); return; }
+            var miss = MissingGpus(false);
+            if (miss.Count > 0) { ShowBanner(L.F("b.gpu_missing", string.Join(", ", miss)), L.T("b.gpu_recheck"), () => RecheckGpus(true)); return; }
             banner.Visibility = Visibility.Collapsed;
+        }
+
+        // ---- a GPU the engine used before is no longer listed by Windows -----------------------------
+        // (driver reset after a timeout, Surface Book screen detached, card dropped off the PCI bus).
+        // Conservative: a card counts as missing only when its name matches nothing AND Windows lists
+        // fewer cards of that kind than the engine once reported.
+
+        List<string> MissingGpus(bool includeDisabled)
+        {
+            var r = new List<string>();
+            int knownCuda = 0, knownOcl = 0;
+            foreach (var kd in S.KnownDevices) { if (kd.StartsWith("cuda:")) knownCuda++; else if (kd.StartsWith("opencl:")) knownOcl++; }
+            int nvidia = gpus.FindAll(g => g.Vendor == "NVIDIA").Count;
+            foreach (var kd in S.KnownDevices)
+            {
+                var p = kd.Split(new[] { '|' }, 2);
+                if (p.Length < 2) continue;
+                if (!includeDisabled && S.DisabledDevices.Contains(p[0])) continue;
+                if (Gpu.Match(gpus, p[1]) != null) continue;
+                bool cuda = p[0].StartsWith("cuda:");
+                if (cuda ? nvidia >= knownCuda : gpus.Count >= knownOcl) continue;
+                if (!r.Contains(p[1])) r.Add(p[1]);
+            }
+            return r;
+        }
+
+        bool IsMissing(string name)
+        {
+            return MissingGpus(true).Contains(name);
+        }
+
+        bool detecting;
+        int gpuCheckTicks;
+
+        void RecheckGpus(bool manual)
+        {
+            if (detecting) return;
+            detecting = true;
+            var before = MissingGpus(true);
+            ThreadPool.QueueUserWorkItem(_ =>
+            {
+                List<GpuInfo> found;
+                try { found = Gpu.Detect(); } catch { found = null; }
+                Dispatcher.BeginInvoke(new Action(() =>
+                {
+                    detecting = false;
+                    if (found == null) return;
+                    gpus = found;
+                    var now = MissingGpus(true);
+                    var back = before.FindAll(n => !now.Contains(n));
+                    if (back.Count > 0)
+                    {
+                        Log("gui", L.F("log.gpu_back", string.Join(", ", back)));
+                        UpdateEngineStatus();
+                        RebuildDevices();
+                        UpdateLoadSummary();
+                        if (state != St.Stopped) RestartEngine(L.T("log.gpu_back_restart"));
+                    }
+                    else if (manual) Log("gui", L.F("log.gpu_still_missing", string.Join(", ", now)));
+                    UpdateBanner();
+                }));
+            });
         }
 
         // =============================================================================================

@@ -270,3 +270,14 @@ m.load_off = {0} tắt
 m.load_change = Thay đổi
 d.inflight = {0} hash cùng lúc
 log.load_changed = đã đổi mức tải GPU
+
+# missing GPU
+b.gpu_missing = Windows không còn thấy card đồ họa {0}, nên trình đào chạy mà không có nó. Đây không phải lỗi của trình đào: mở Device Manager → Action → "Scan for hardware changes" hoặc khởi động lại máy. Ngay khi card trở lại, trình đào sẽ tự dùng nó.
+b.gpu_recheck = Kiểm tra lại
+d.missing_tag = không có trong Windows
+d.missing = Hiện Windows không thấy card này (driver đã bỏ nó sau một lỗi, hoặc card bị ngắt kết nối). Device Manager → Action → "Scan for hardware changes", hoặc khởi động lại, thường sẽ đưa nó trở lại. Trình đào kiểm tra mỗi 30 giây và tự bật nó.
+d.forget = Quên card này
+log.gpu_missing = Windows không thấy card đồ họa {0}, đào mà không có nó
+log.gpu_back = card đồ họa đã có lại: {0}
+log.gpu_back_restart = card đồ họa đã trở lại
+log.gpu_still_missing = Windows vẫn chưa thấy: {0}

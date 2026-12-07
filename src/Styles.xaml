@@ -126,6 +126,7 @@
     <Setter Property="Padding" Value="8,0"/>
     <Setter Property="FontSize" Value="12"/>
     <Setter Property="FontFamily" Value="Cascadia Mono, Consolas"/>
+    <Setter Property="FlowDirection" Value="LeftToRight"/>
     <Setter Property="VerticalContentAlignment" Value="Center"/>
     <Setter Property="Background" Value="{DynamicResource Input}"/>
     <Setter Property="Foreground" Value="{DynamicResource Text}"/>

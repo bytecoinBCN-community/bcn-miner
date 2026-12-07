@@ -1,8 +1,8 @@
 # BCN Miner cho Windows
 
-[English](README.md) · [Українська](README.uk.md) · [Español](README.es.md) · [Português](README.pt.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · **Tiếng Việt** · [中文](README.zh.md)
+[English](README.md) · [Українська](README.uk.md) · [Español](README.es.md) · [Português](README.pt.md) · [Türkçe](README.tr.md) · [Bahasa Indonesia](README.id.md) · **Tiếng Việt** · [中文](README.zh.md) · [한국어](README.ko.md) · [日本語](README.ja.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [فارسی](README.fa.md) · [Български](README.bg.md) · [Magyar](README.hu.md) · [ไทย](README.th.md) · [اردو](README.ur.md) · [Italiano](README.it.md)
 
-Trình đào Bytecoin (BCN) trên máy tính, đào bằng CPU và card đồ họa NVIDIA, AMD, Intel Arc. Có giao diện sáng và tối, hỗ trợ tám ngôn ngữ.
+Trình đào Bytecoin (BCN) trên máy tính, đào bằng CPU và card đồ họa NVIDIA, AMD, Intel Arc. Có giao diện sáng và tối, hỗ trợ hai mươi ngôn ngữ.
 
 Đây là dự án độc lập của cộng đồng Bytecoin, không liên quan tới các nhà sáng lập Bytecoin hay bcndev.
 
@@ -69,7 +69,7 @@ Thanh trượt luồng CPU đặt giới hạn trên. CryptoNight cần 2 MB L3 
 
 ## Ngôn ngữ
 
-Українська, English, Español, Português, Türkçe, Bahasa Indonesia, Tiếng Việt, 中文 — Cài đặt → Giao diện → Ngôn ngữ. Giao diện đổi ngay lập tức; việc đào, nhật ký và biểu đồ vẫn tiếp tục chạy. "Theo hệ thống" dùng ngôn ngữ giao diện của Windows và chuyển sang tiếng Anh nếu ngôn ngữ đó không có.
+Українська, English, Español, Português, Türkçe, Bahasa Indonesia, Tiếng Việt, 中文, 한국어, 日本語, Deutsch, Français, العربية, हिन्दी, فارسی, Български, Magyar, ไทย, اردو, Italiano — Cài đặt → Giao diện → Ngôn ngữ. Giao diện đổi ngay lập tức; việc đào, nhật ký và biểu đồ vẫn tiếp tục chạy. "Theo hệ thống" dùng ngôn ngữ giao diện của Windows và chuyển sang tiếng Anh nếu ngôn ngữ đó không có.
 
 Bản dịch nằm trong `src/lang/<mã>.txt` dưới dạng các dòng `khóa = văn bản` (`{0}` là chỗ giữ chỗ, `\n` là xuống dòng) và được nhúng khi biên dịch. Khóa bị thiếu sẽ lấy từ tiếng Anh. Để sửa bản dịch mà không cần biên dịch lại, đặt `<mã>.txt` vào thư mục `lang` cạnh `BCNMiner.exe`; các dòng của nó sẽ thay thế bản tích hợp. Chỉ tiếng Ukraina và tiếng Anh được viết tay; các ngôn ngữ khác là bản dịch máy, rất mong người bản ngữ góp ý.
 
