@@ -58,10 +58,17 @@ if ($Release) {
     $payload = Join-Path $obj 'payload.zip'
     if (Test-Path $payload) { Remove-Item $payload }
     Compress-Archive -Path (Get-ChildItem $stage | Where-Object Name -ne 'data' | ForEach-Object FullName) -DestinationPath $payload
+    # the installer shows and registers the program's version: take it from BCNMiner.exe, not from Setup.cs
+    $setupSrc = [IO.File]::ReadAllText((Join-Path $root 'setup\Setup.cs'))
+    $setupSrc = [regex]::Replace($setupSrc, '(Assembly(File)?Version\(")[\d.]+("\))', ('${1}' + $version + '.0${3}'))
+    $setupSrc = [regex]::Replace($setupSrc, '(AssemblyInformationalVersion\(")[\d.]+("\))', ('${1}' + $version + '${2}'))
+    $setupSrc = [regex]::Replace($setupSrc, '(const string Version = ")[\d.]+(";)', ('${1}' + $version + '${2}'))
+    $setupGen = Join-Path $obj 'Setup.gen.cs'
+    [IO.File]::WriteAllText($setupGen, $setupSrc, (New-Object Text.UTF8Encoding($true)))
     & $csc /nologo /target:winexe /platform:anycpu /optimize+ /utf8output /codepage:65001 `
         /out:"$rel\BCNMiner-$version-setup.exe" /win32icon:"$ico" /win32manifest:"$root\setup\setup.manifest" `
         /resource:"$payload,payload.zip" $refs ('/r:' + (Join-Path $fw 'System.IO.Compression.dll')) `
-        ('/r:' + (Join-Path $fw 'System.IO.Compression.FileSystem.dll')) (Join-Path $root 'setup\Setup.cs')
+        ('/r:' + (Join-Path $fw 'System.IO.Compression.FileSystem.dll')) $setupGen
     if ($LASTEXITCODE -ne 0) { throw 'Setup build failed' }
 
     # 4b. portable zip
