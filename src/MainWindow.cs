@@ -163,6 +163,10 @@ namespace BcnMiner
             try { Language = System.Windows.Markup.XmlLanguage.GetLanguage(L.Culture); } catch { }
             FontFamily = new FontFamily(L.FontList);
             FlowDirection = L.Rtl ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+            // Numbers are formatted with Latin digits and "."; stop WPF from turning them into Arabic-Indic digits
+            // with U+066B (no glyph in Segoe UI) in Arabic, Persian and Urdu, so the whole window shows them alike.
+            NumberSubstitution.SetCultureSource(this, NumberCultureSource.Override);
+            NumberSubstitution.SetSubstitution(this, NumberSubstitutionMethod.European);
         }
 
         void SyncMaximized()
@@ -418,7 +422,8 @@ namespace BcnMiner
             row.Margin = new Thickness(0, 14, 0, 0);
             sp.Children.Add(row);
 
-            miniLog = new StackPanel();
+            // engine log lines are Latin text with times and numbers: always left to right, also in Arabic, Persian, Urdu
+            miniLog = new StackPanel { FlowDirection = FlowDirection.LeftToRight };
             var logCard = U.Card(miniLog, "LogBg");
             logCard.Padding = new Thickness(16, 12, 16, 12);
             logCard.Margin = new Thickness(0, 14, 0, 0);
@@ -1067,7 +1072,7 @@ namespace BcnMiner
             bFile.Margin = new Thickness(10, 0, 0, 0);
             var head = U.Columns("1*", U.H1(L.T("nav.log")), "auto", bCopy, "auto", bClear, "auto", bFile);
             g.Children.Add(head);
-            logBox = new TextBox { Style = U.St("Area"), Margin = new Thickness(0, 18, 0, 0), FontSize = 12 };
+            logBox = new TextBox { Style = U.St("Area"), Margin = new Thickness(0, 18, 0, 0), FontSize = 12, FlowDirection = FlowDirection.LeftToRight };
             AutomationProperties.SetName(logBox, L.T("l.name"));
             Grid.SetRow(logBox, 1);
             g.Children.Add(logBox);
